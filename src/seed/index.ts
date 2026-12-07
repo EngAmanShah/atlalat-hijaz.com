@@ -264,7 +264,11 @@ async function seed() {
   process.exit(0)
 }
 
-seed().catch((e) => {
+// Awaited at top level: `payload run` exits as soon as this module finishes loading,
+// so a floating promise would be killed before the seed does anything.
+try {
+  await seed()
+} catch (e) {
   console.error(e)
   process.exit(1)
-})
+}

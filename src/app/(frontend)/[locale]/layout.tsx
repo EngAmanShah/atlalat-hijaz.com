@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Sans_Arabic, Manrope, Noto_Kufi_Arabic } from 'next/font/google'
 import Script from 'next/script'
 import { notFound } from 'next/navigation'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { isLocale, localeMeta, locales } from '@/i18n/config'
 import { SiteShell } from '@/components/SiteShell'
 import { JsonLd } from '@/components/JsonLd'
@@ -88,22 +88,26 @@ export default async function LocaleLayout({
     getLabels(locale),
   ])
 
-  const theme = `:root{--brand:${safeHex(settings.primaryColor, '#0b2b55')};--accent:${safeHex(
-    settings.accentColor,
-    '#c0953e',
-  )};--dark:${safeHex(settings.darkColor, '#061730')}}`
+  // Brand colours from Site settings → Appearance, set as CSS variables on <html>.
+  // (Not a <style> tag in <head>: browser extensions such as dark-mode tools inject
+  // their own <style> there, which made React report a hydration mismatch.)
+  const theme = {
+    '--brand': safeHex(settings.primaryColor, '#0b2b55'),
+    '--accent': safeHex(settings.accentColor, '#c0953e'),
+    '--dark': safeHex(settings.darkColor, '#061730'),
+  } as CSSProperties
 
   return (
     <html
       lang={locale}
       dir={localeMeta[locale].dir}
       className={`${arabic.variable} ${arabicDisplay.variable} ${latin.variable}`}
+      style={theme}
       suppressHydrationWarning
     >
       <head>
         {/* Enables reveal animations only when JS runs — content is never hidden without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <style dangerouslySetInnerHTML={{ __html: theme }} />
       </head>
       <body className={`locale-${locale}`}>
         <SiteShell locale={locale} settings={settings} header={header} footer={footer} labels={labels}>
