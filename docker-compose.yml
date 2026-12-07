@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kme
+      POSTGRES_PASSWORD: kme_password
+      POSTGRES_DB: kme
+    ports:
+      - '5432:5432'
+    volumes:
+      - kme_pgdata:/var/lib/postgresql/data
+
+volumes:
+  kme_pgdata:
