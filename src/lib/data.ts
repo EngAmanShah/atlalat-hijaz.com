@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
-import { locales, type Locale } from '../i18n/config'
+import { getDictionary, locales, mergeLabels, type Locale } from '../i18n/config'
 import type { RoutedCollection } from './paths'
 import type {
   Block,
@@ -34,6 +34,19 @@ export const getHeader = cache(async (locale: Locale) => {
 export const getFooter = cache(async (locale: Locale) => {
   const payload = await getPayloadClient()
   return (await payload.findGlobal({ slug: 'footer', locale, depth: 1 })) as unknown as FooterData
+})
+
+/** Interface labels: built-in defaults + whatever was edited in Settings → Interface text. */
+export const getLabels = cache(async (locale: Locale) => {
+  const base = getDictionary(locale)
+  try {
+    const payload = await getPayloadClient()
+    const overrides = await payload.findGlobal({ slug: 'ui-labels', locale, depth: 0, fallbackLocale: false })
+    return mergeLabels(base, overrides)
+  } catch {
+    // e.g. the table doesn't exist yet before the migration ran — keep the defaults
+    return base
+  }
 })
 
 /* ── Documents ─────────────────────────────────────────────────── */

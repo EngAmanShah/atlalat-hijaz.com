@@ -1,4 +1,183 @@
-/* Light brand touch for the Atlalat Hijaz dashboard */
+/* Light brand touch for the Atlalat Hijaz dashboard + phone-friendly management */
 html[dir='rtl'] body {
   font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+
+$ah-dark: #061730;
+$ah-brand: #0b2b55;
+$ah-gold: #e3c88f;
+
+/* ── Dashboard welcome card ─────────────────────────────────────── */
+.ahWelcome {
+  margin-bottom: 32px;
+  padding: 28px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, $ah-dark, $ah-brand);
+  color: #fff;
+
+  &__title {
+    margin: 0 0 8px;
+    color: #fff;
+  }
+  &__intro {
+    margin: 0 0 22px;
+    opacity: 0.85;
+    max-width: 720px;
+    line-height: 1.7;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  &__link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 8%);
+    border: 1px solid rgb(255 255 255 / 14%);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 14%);
+      border-color: $ah-gold;
+    }
+    strong {
+      display: block;
+      color: $ah-gold;
+    }
+    span {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  }
+  &__site {
+    display: inline-block;
+    margin-top: 18px;
+    color: $ah-gold;
+  }
+}
+
+/* ── Lead follow-up buttons ─────────────────────────────────────── */
+.leadActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--theme-elevation-150);
+    background: var(--theme-elevation-50);
+    color: var(--theme-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    &--call {
+      background: $ah-brand;
+      border-color: $ah-brand;
+      color: #fff;
+    }
+    &--wa {
+      background: #1fae55;
+      border-color: #1fae55;
+      color: #fff;
+    }
+  }
+}
+
+.phoneCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+
+  a {
+    text-decoration: none;
+  }
+  &__wa {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: color-mix(in srgb, #1fae55 15%, transparent);
+  }
+}
+
+/* ── Phones & small tablets ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .ahWelcome {
+    margin-bottom: 20px;
+    padding: 18px;
+    border-radius: 12px;
+
+    &__title {
+      font-size: 1.25rem;
+    }
+    &__intro {
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    &__link {
+      padding: 12px;
+      span {
+        display: none;
+      }
+    }
+  }
+
+  .leadActions__btn {
+    flex: 1 1 0;
+  }
+
+  /* iOS Safari zooms the page when a focused field's text is under 16px */
+  input,
+  select,
+  textarea,
+  .rs__input,
+  .rs__control {
+    font-size: 16px !important;
+  }
+
+  /* Wide list tables scroll sideways instead of breaking the page */
+  .table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table table {
+    min-width: 520px;
+  }
+
+  /* Comfortable tap targets */
+  .nav__link,
+  .table td a,
+  .btn {
+    min-height: 40px;
+  }
+
+  /* Keep long words (emails, URLs) from overflowing */
+  .field-type,
+  .table td {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 400px) {
+  .ahWelcome__grid {
+    grid-template-columns: 1fr;
+  }
 }

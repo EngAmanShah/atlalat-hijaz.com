@@ -336,7 +336,7 @@ function ServicesGrid({
   return (
     <section className="section services" id={block.anchor || undefined}>
       <span className="watermark" aria-hidden="true">
-        {ctx.locale === 'ar' ? 'خدمات' : 'SERVICES'}
+        {ctx.dict.servicesWatermark}
       </span>
       <div className="container">
         <SectionHead eyebrow={block.eyebrow} heading={block.heading} description={block.description} />
@@ -703,7 +703,7 @@ function Contact({ block, ctx }: B<Common & { showOfficialData?: boolean; showSo
             )}
           </ul>
 
-          {block.showOfficialData !== false && <OfficialData settings={s} locale={ctx.locale} />}
+          {block.showOfficialData !== false && <OfficialData settings={s} labels={d} />}
           {block.showSocial !== false && !!s.socials?.length && (
             <div className="contact__social">
               <span>{d.followUs}</span>
@@ -717,6 +717,7 @@ function Contact({ block, ctx }: B<Common & { showOfficialData?: boolean; showSo
             locale={ctx.locale}
             services={ctx.data.services.map((x) => x.title)}
             whatsapp={s.whatsapp ?? undefined}
+            labels={d.form}
           />
         </div>
       </div>

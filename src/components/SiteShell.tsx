@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { getDictionary, type Locale } from '../i18n/config'
+import type { Dictionary, Locale } from '../i18n/config'
 import { formatIntlPhone, mediaObj, resolveLink, telHref, waHref } from '../lib/links'
 import type { FooterData, HeaderData, NavItem, SiteSettings } from '../lib/types'
 import { Header, type NavLink } from './Header'
@@ -15,8 +15,23 @@ type Props = {
   settings: SiteSettings
   header: HeaderData
   footer: FooterData
+  /** Interface labels from getLabels() (built-in defaults + dashboard edits) */
+  labels: Dictionary
   children: ReactNode
 }
+
+/** Developer credit in the footer bottom bar (followed link to the agency site). */
+const CREDIT = {
+  url: 'https://brandraize.com',
+  name: 'BrandRaize',
+  text: { ar: 'تصميم وتطوير', en: 'Designed & developed by' },
+} as const
+
+/** Used only when "Company name in the other language" is empty in Site settings. */
+const ALTERNATE_NAME_FALLBACK = {
+  ar: 'Atlalat Hijaz General Contracting Establishment',
+  en: 'مؤسسة إطلالة الحجاز للمقاولات العامة',
+} as const
 
 const toNav = (items: NavItem[] | null | undefined, locale: Locale): NavLink[] =>
   (items ?? [])
@@ -26,8 +41,7 @@ const toNav = (items: NavItem[] | null | undefined, locale: Locale): NavLink[] =
     })
     .filter(Boolean) as NavLink[]
 
-export function OfficialData({ settings, locale, variant = 'list' }: { settings: SiteSettings; locale: Locale; variant?: 'list' | 'inline' }) {
-  const d = getDictionary(locale)
+export function OfficialData({ settings, labels: d, variant = 'list' }: { settings: SiteSettings; labels: Dictionary; variant?: 'list' | 'inline' }) {
   const rows = [
     [d.membership, settings.membershipNumber],
     [d.commercialRegister, settings.commercialRegister],
@@ -62,8 +76,8 @@ export function SocialLinks({ settings, className = 'socialLinks' }: { settings:
   )
 }
 
-export function SiteShell({ locale, settings, header, footer, children }: Props) {
-  const d = getDictionary(locale)
+export function SiteShell({ locale, settings, header, footer, labels: d, children }: Props) {
+  const alternateName = settings.alternateName?.trim() || ALTERNATE_NAME_FALLBACK[locale]
   const siteName = settings.siteName ?? ''
   const logo = mediaObj(settings.logo)?.url ?? '/brand/logo.png'
   const logoDark = mediaObj(settings.logoOnDark)?.url ?? '/brand/logo-white.png'
@@ -165,7 +179,7 @@ export function SiteShell({ locale, settings, header, footer, children }: Props)
             ))}
 
             <div className="siteFooter__col siteFooter__contact">
-              <h2 className="siteFooter__title">{locale === 'ar' ? 'تواصل معنا' : 'Contact'}</h2>
+              <h2 className="siteFooter__title">{d.contactUs}</h2>
               <ul>
                 {phone && (
                   <li>
@@ -208,7 +222,7 @@ export function SiteShell({ locale, settings, header, footer, children }: Props)
           {footer.showOfficialData !== false &&
             (settings.membershipNumber || settings.commercialRegister || settings.vatNumber) && (
             <div className="siteFooter__legal">
-              <OfficialData settings={settings} locale={locale} variant="inline" />
+              <OfficialData settings={settings} labels={d} variant="inline" />
             </div>
           )}
 
@@ -216,8 +230,14 @@ export function SiteShell({ locale, settings, header, footer, children }: Props)
             <span>
               © {year} {footer.copyright || `${siteName}. ${d.allRights}`}
             </span>
-            <span lang={locale === 'ar' ? 'en' : 'ar'}>
-              {locale === 'ar' ? 'Atlalat Hijaz General Contracting Establishment' : 'مؤسسة إطلالة الحجاز للمقاولات العامة'}
+            {footer.showAlternateName !== false && alternateName && (
+              <span lang={locale === 'ar' ? 'en' : 'ar'}>{alternateName}</span>
+            )}
+            <span className="siteFooter__credit">
+              {CREDIT.text[locale]}{' '}
+              <a href={CREDIT.url} target="_blank" rel="noopener" lang="en" dir="ltr">
+                {CREDIT.name}
+              </a>
             </span>
           </div>
         </div>

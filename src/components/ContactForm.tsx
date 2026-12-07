@@ -2,15 +2,15 @@
 
 import { usePathname } from 'next/navigation'
 import { useState, useTransition } from 'react'
-import { getDictionary, type Locale } from '../i18n/config'
+import { getDictionary, type Dictionary, type Locale } from '../i18n/config'
 import { submitLead } from '../lib/actions'
 import { Icon } from './Icon'
 import { SocialIcon } from './SocialIcon'
 
-type Props = { locale: Locale; services: string[]; whatsapp?: string }
+type Props = { locale: Locale; services: string[]; whatsapp?: string; labels?: Dictionary['form'] }
 
-export function ContactForm({ locale, services, whatsapp }: Props) {
-  const f = getDictionary(locale).form
+export function ContactForm({ locale, services, whatsapp, labels }: Props) {
+  const f = labels ?? getDictionary(locale).form
   const pathname = usePathname()
   const [pending, startTransition] = useTransition()
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')

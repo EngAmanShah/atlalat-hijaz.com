@@ -97,6 +97,7 @@ export type Page = { id: ID; title: string; slug: string; layout?: Block[] | nul
 export type SiteSettings = {
   siteName?: string | null
   tagline?: string | null
+  alternateName?: string | null
   homePage?: Page | ID | null
   servicesPage?: Page | ID | null
   projectsPage?: Page | ID | null
@@ -148,6 +149,7 @@ export type FooterData = {
   columns?: { id?: string; title: string; links?: NavItem[] | null }[] | null
   showOfficialData?: boolean | null
   copyright?: string | null
+  showAlternateName?: boolean | null
 }
 
 /** Data some blocks need from other collections, fetched once per page. */

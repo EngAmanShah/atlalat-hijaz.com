@@ -31,40 +31,22 @@ const copy = {
   },
 }
 
+/** Dashboard welcome card — styled in (payload)/custom.scss so it adapts to phones. */
 export default function Welcome({ i18n }: Props) {
   const c = i18n?.language === 'en' ? copy.en : copy.ar
   return (
-    <div
-      style={{
-        marginBottom: 32,
-        padding: 28,
-        borderRadius: 14,
-        background: 'linear-gradient(120deg,#061730,#0b2b55)',
-        color: '#fff',
-      }}
-    >
-      <h2 style={{ margin: '0 0 8px', color: '#fff' }}>{c.hello}</h2>
-      <p style={{ margin: '0 0 22px', opacity: 0.85, maxWidth: 720, lineHeight: 1.7 }}>{c.intro}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12 }}>
+    <div className="ahWelcome">
+      <h2 className="ahWelcome__title">{c.hello}</h2>
+      <p className="ahWelcome__intro">{c.intro}</p>
+      <div className="ahWelcome__grid">
         {c.links.map(([href, title, text]) => (
-          <a
-            key={href}
-            href={href}
-            style={{
-              padding: '14px 16px',
-              borderRadius: 10,
-              background: 'rgba(255,255,255,.08)',
-              border: '1px solid rgba(255,255,255,.14)',
-              color: '#fff',
-              textDecoration: 'none',
-            }}
-          >
-            <strong style={{ display: 'block', color: '#e3c88f' }}>{title}</strong>
-            <span style={{ fontSize: 13, opacity: 0.8 }}>{text}</span>
+          <a key={href} href={href} className="ahWelcome__link">
+            <strong>{title}</strong>
+            <span>{text}</span>
           </a>
         ))}
       </div>
-      <a href="/" target="_blank" style={{ display: 'inline-block', marginTop: 18, color: '#e3c88f' }}>
+      <a href="/" target="_blank" className="ahWelcome__site">
         {c.view} ↗
       </a>
     </div>

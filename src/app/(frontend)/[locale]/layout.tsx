@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { isLocale, localeMeta, locales } from '@/i18n/config'
 import { SiteShell } from '@/components/SiteShell'
 import { JsonLd } from '@/components/JsonLd'
-import { getFooter, getHeader, getSettings } from '@/lib/data'
+import { getFooter, getHeader, getLabels, getSettings } from '@/lib/data'
 import { serverUrl } from '@/lib/paths'
 import { organizationSchema, websiteSchema } from '@/lib/seo'
 import '../globals.css'
@@ -40,6 +40,8 @@ export const viewport: Viewport = {
   themeColor: '#0b2b55',
   width: 'device-width',
   initialScale: 1,
+  // Lets the layout use env(safe-area-inset-*) on notched phones (see globals.css)
+  viewportFit: 'cover',
   colorScheme: 'light',
 }
 
@@ -79,7 +81,12 @@ export default async function LocaleLayout({
   const { locale } = await params
   if (!isLocale(locale)) notFound()
 
-  const [settings, header, footer] = await Promise.all([getSettings(locale), getHeader(locale), getFooter(locale)])
+  const [settings, header, footer, labels] = await Promise.all([
+    getSettings(locale),
+    getHeader(locale),
+    getFooter(locale),
+    getLabels(locale),
+  ])
 
   const theme = `:root{--brand:${safeHex(settings.primaryColor, '#0b2b55')};--accent:${safeHex(
     settings.accentColor,
@@ -99,7 +106,7 @@ export default async function LocaleLayout({
         <style dangerouslySetInnerHTML={{ __html: theme }} />
       </head>
       <body className={`locale-${locale}`}>
-        <SiteShell locale={locale} settings={settings} header={header} footer={footer}>
+        <SiteShell locale={locale} settings={settings} header={header} footer={footer} labels={labels}>
           {children}
         </SiteShell>
 

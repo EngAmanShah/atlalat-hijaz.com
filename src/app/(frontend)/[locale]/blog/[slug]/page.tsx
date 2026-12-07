@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { getDictionary, isLocale } from '@/i18n/config'
+import { isLocale } from '@/i18n/config'
 import { PageHero, RenderBlocks } from '@/components/blocks'
 import { JsonLd } from '@/components/JsonLd'
 import { RichText, richTextToPlain } from '@/components/RichText'
 import { PostCard, formatDate } from '@/components/cards'
 import { Media, SectionHead } from '@/components/ui'
-import { getAllSlugs, getPosts, getServices, getSettings } from '@/lib/data'
+import { getAllSlugs, getPosts, getServices, getSettings, getLabels } from '@/lib/data'
 import { mediaObj } from '@/lib/links'
 import { docPath } from '@/lib/paths'
 import { homeCrumb, loadDocOrRedirect, localizedPaths, resolveLocale, type SlugParams } from '@/lib/routing'
@@ -47,11 +47,11 @@ export async function generateMetadata({ params }: { params: SlugParams }): Prom
 export default async function PostPage({ params }: { params: SlugParams }) {
   const locale = await resolveLocale(params)
   const { slug } = await params
-  const d = getDictionary(locale)
+  const d = await getLabels(locale)
   const post = await loadDocOrRedirect<Post>('posts', locale, slug)
   const [settings, posts, services] = await Promise.all([getSettings(locale), getPosts(locale, 4), getServices(locale)])
   const url = docPath('posts', post.slug, locale)
-  const crumbs = [homeCrumb(locale), { label: d.blog, href: `/${locale}/blog` }, { label: post.title, href: url }]
+  const crumbs = [(await homeCrumb(locale)), { label: d.blog, href: `/${locale}/blog` }, { label: post.title, href: url }]
   const words = richTextToPlain(post.content).split(' ').length
   const minutes = Math.max(1, Math.round(words / 200))
   const more = posts.filter((p) => p.id !== post.id).slice(0, 3)

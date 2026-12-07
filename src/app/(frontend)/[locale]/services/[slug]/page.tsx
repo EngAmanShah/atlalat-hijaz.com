@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getDictionary, isLocale } from '@/i18n/config'
+import { isLocale } from '@/i18n/config'
 import { FaqList, PageHero, RenderBlocks } from '@/components/blocks'
 import { SectionHead } from '@/components/ui'
 import { Icon } from '@/components/Icon'
 import { JsonLd } from '@/components/JsonLd'
 import { RichText } from '@/components/RichText'
 import { ServiceCard } from '@/components/cards'
-import { getAllSlugs, getServices, getSettings } from '@/lib/data'
+import { getAllSlugs, getServices, getSettings, getLabels } from '@/lib/data'
 import { telHref, waHref } from '@/lib/links'
 import { docPath } from '@/lib/paths'
 import { homeCrumb, loadDocOrRedirect, localizedPaths, resolveLocale, type SlugParams } from '@/lib/routing'
@@ -47,12 +47,12 @@ export async function generateMetadata({ params }: { params: SlugParams }): Prom
 export default async function ServicePage({ params }: { params: SlugParams }) {
   const locale = await resolveLocale(params)
   const { slug } = await params
-  const d = getDictionary(locale)
+  const d = await getLabels(locale)
   const service = await loadDocOrRedirect<Service>('services', locale, slug)
   const [settings, all] = await Promise.all([getSettings(locale), getServices(locale)])
 
   const url = docPath('services', service.slug, locale)
-  const crumbs = [homeCrumb(locale), { label: d.services, href: `/${locale}/services` }, { label: service.title, href: url }]
+  const crumbs = [(await homeCrumb(locale)), { label: d.services, href: `/${locale}/services` }, { label: service.title, href: url }]
   const related = all.filter((s) => s.id !== service.id).slice(0, 3)
   const faqs = service.faqs ?? []
   const wa = waHref(settings.whatsapp, `${d.form.waGreeting} — ${service.title}`)

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
-import { findSlugInOtherLocales, getAllSlugs, getDocBySlug, getSettings, getSlugsById } from '@/lib/data'
+import { findSlugInOtherLocales, getAllSlugs, getDocBySlug, getSettings, getSlugsById, getLabels } from '@/lib/data'
 import { decodeSafe, docPath } from '@/lib/paths'
 import { CmsPageView, homeCrumb, resolveLocale, specialPageIds, type SlugParams } from '@/lib/routing'
 import { buildMetadata } from '@/lib/seo'
@@ -68,7 +68,7 @@ export default async function CmsPage({ params }: { params: SlugParams }) {
     <CmsPageView
       page={page}
       locale={locale}
-      crumbs={[homeCrumb(locale), { label: page.title, href: docPath('pages', page.slug, locale) }]}
+      crumbs={[(await homeCrumb(locale)), { label: page.title, href: docPath('pages', page.slug, locale) }]}
       fallbackBlocks={[{ blockType: 'pageHeader', title: page.title }]}
     />
   )

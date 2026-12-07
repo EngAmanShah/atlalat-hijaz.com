@@ -61,6 +61,8 @@ export const dictionary = {
     commercialRegister: 'السجل التجاري',
     vatNumber: 'الرقم الضريبي',
     followUs: 'تابعنا',
+    contactUs: 'تواصل معنا',
+    servicesWatermark: 'خدمات',
     allRights: 'جميع الحقوق محفوظة.',
     notFoundTitle: 'الصفحة غير موجودة',
     notFoundText: 'ربما نُقلت الصفحة أو تغيّر رابطها. يمكنك العودة إلى الرئيسية أو التواصل معنا مباشرة.',
@@ -138,6 +140,8 @@ export const dictionary = {
     commercialRegister: 'Commercial Reg.',
     vatNumber: 'VAT No.',
     followUs: 'Follow us',
+    contactUs: 'Contact',
+    servicesWatermark: 'SERVICES',
     allRights: 'All rights reserved.',
     notFoundTitle: 'Page not found',
     notFoundText: 'The page may have moved or its link changed. Head back home or contact us directly.',
@@ -177,5 +181,23 @@ export const dictionary = {
   },
 } as const
 
-export type Dictionary = (typeof dictionary)[Locale]
+type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> }
+export type Dictionary = Widen<(typeof dictionary)['ar']>
+
+/** Built-in defaults. On the site use `getLabels()` (lib/data), which applies the dashboard's "Interface text" edits. */
 export const getDictionary = (locale: Locale): Dictionary => dictionary[locale] as Dictionary
+
+/** Overlays non-empty values edited in the dashboard on top of the built-in defaults. */
+export function mergeLabels(base: Dictionary, overrides: unknown): Dictionary {
+  const merge = (b: Record<string, unknown>, o: unknown): Record<string, unknown> => {
+    const src = o && typeof o === 'object' ? (o as Record<string, unknown>) : {}
+    const out: Record<string, unknown> = {}
+    for (const [key, value] of Object.entries(b)) {
+      const v = src[key]
+      if (value && typeof value === 'object') out[key] = merge(value as Record<string, unknown>, v)
+      else out[key] = typeof v === 'string' && v.trim() ? v : value
+    }
+    return out
+  }
+  return merge(base as unknown as Record<string, unknown>, overrides) as unknown as Dictionary
+}

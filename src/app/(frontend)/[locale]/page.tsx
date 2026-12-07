@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { getDictionary, isLocale } from '@/i18n/config'
-import { getSettings } from '@/lib/data'
+import { isLocale } from '@/i18n/config'
+import { getSettings, getLabels } from '@/lib/data'
 import { CmsPageView, getSpecialPage, homeCrumb, resolveLocale, type LocaleParams } from '@/lib/routing'
 import { buildMetadata } from '@/lib/seo'
 
@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const locale = await resolveLocale(params)
   const page = await getSpecialPage('home', locale)
-  const d = getDictionary(locale)
+  const d = await getLabels(locale)
   return (
     <CmsPageView
       page={page}
       locale={locale}
-      crumbs={[homeCrumb(locale)]}
+      crumbs={[(await homeCrumb(locale))]}
       fallbackBlocks={[
         { blockType: 'pageHeader', title: d.home },
         { blockType: 'servicesGrid', mode: 'all', limit: 6 },

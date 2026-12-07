@@ -1,9 +1,9 @@
 import { notFound, permanentRedirect } from 'next/navigation'
-import { getDictionary, isLocale, type Locale } from '../i18n/config'
+import { isLocale, type Locale } from '../i18n/config'
 import { RenderBlocks, type BlockCtx } from '../components/blocks'
 import type { Crumb } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
-import { findSlugInOtherLocales, getBlockData, getDocById, getDocBySlug, getSettings, getSlugsById } from './data'
+import { findSlugInOtherLocales, getBlockData, getDocById, getDocBySlug, getLabels, getSettings, getSlugsById } from './data'
 import { decodeSafe, docPath, type RoutedCollection } from './paths'
 import { breadcrumbSchema, faqItemsFromBlocks, faqSchema } from './seo'
 import type { Block, ID, Page } from './types'
@@ -26,7 +26,7 @@ export async function getSpecialPage(kind: SpecialPage, locale: Locale) {
   return id ? await getDocById<Page>('pages', id, locale) : null
 }
 
-export const homeCrumb = (locale: Locale): Crumb => ({ label: getDictionary(locale).home, href: `/${locale}` })
+export const homeCrumb = async (locale: Locale): Promise<Crumb> => ({ label: (await getLabels(locale)).home, href: `/${locale}` })
 
 /** Renders a CMS page's sections plus its breadcrumb + FAQ structured data. */
 export async function CmsPageView({
@@ -42,11 +42,10 @@ export async function CmsPageView({
   listing?: boolean
   fallbackBlocks?: Block[]
 }) {
-  const settings = await getSettings(locale)
   const blocks = page?.layout?.length ? page.layout : (fallbackBlocks ?? [])
-  const data = await getBlockData(blocks, locale)
+  const [settings, dict, data] = await Promise.all([getSettings(locale), getLabels(locale), getBlockData(blocks, locale)])
   const hasGallery = blocks.some((b) => b.blockType === 'gallery')
-  const ctx: BlockCtx = { locale, dict: getDictionary(locale), settings, data, breadcrumbs: crumbs, listing, hasGallery }
+  const ctx: BlockCtx = { locale, dict, settings, data, breadcrumbs: crumbs, listing, hasGallery }
   const faq = faqSchema(faqItemsFromBlocks(blocks))
   return (
     <>

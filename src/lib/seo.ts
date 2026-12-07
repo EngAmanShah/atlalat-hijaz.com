@@ -91,7 +91,9 @@ export function organizationSchema(s: SiteSettings, locale: Locale) {
     '@type': 'GeneralContractor',
     '@id': orgId(),
     name: s.siteName,
-    alternateName: locale === 'ar' ? 'Atlalat Hijaz General Contracting Establishment' : 'مؤسسة إطلالة الحجاز للمقاولات العامة',
+    alternateName:
+      s.alternateName?.trim() ||
+      (locale === 'ar' ? 'Atlalat Hijaz General Contracting Establishment' : 'مؤسسة إطلالة الحجاز للمقاولات العامة'),
     url: absoluteUrl(`/${locale}`),
     logo,
     image: imageUrl(s.ogImage) || logo,

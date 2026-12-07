@@ -3,6 +3,7 @@ import { anyone, authenticated } from '../access'
 import { linkFields, linkGroup, t } from '../fields'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { SOCIAL_PLATFORM_OPTIONS } from '../lib/social'
+import { dictionary } from '../i18n/config'
 
 const hexColor = (name: string, label: { ar: string; en: string }, defaultValue: string): Field => ({
   name,
@@ -29,6 +30,18 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'siteName', type: 'text', localized: true, required: true, label: t('اسم المؤسسة', 'Company name') },
             { name: 'tagline', type: 'text', localized: true, label: t('الشعار النصي', 'Tagline') },
+            {
+              name: 'alternateName',
+              type: 'text',
+              localized: true,
+              label: t('اسم المؤسسة باللغة الأخرى', 'Company name in the other language'),
+              admin: {
+                description: t(
+                  'يظهر أسفل التذييل وفي بيانات Google. في النسخة العربية اكتب الاسم الإنجليزي، وفي الإنجليزية اكتب الاسم العربي.',
+                  'Shown at the foot of the site and in Google data. On Arabic content enter the English name; on English content the Arabic name.',
+                ),
+              },
+            },
             {
               name: 'homePage',
               type: 'relationship',
@@ -259,5 +272,50 @@ export const Footer: GlobalConfig = {
     },
     { name: 'showOfficialData', type: 'checkbox', defaultValue: true, label: t('عرض البيانات الرسمية', 'Show official data') },
     { name: 'copyright', type: 'text', localized: true, label: t('نص الحقوق', 'Copyright text') },
+    {
+      name: 'showAlternateName',
+      type: 'checkbox',
+      defaultValue: true,
+      label: t('عرض اسم المؤسسة باللغة الأخرى أسفل التذييل', 'Show the company name in the other language at the bottom'),
+    },
   ],
+}
+
+/* ── Interface text: every small label on the site (buttons, form, breadcrumbs…) ── */
+
+type Dict = { [key: string]: string | Dict }
+
+const GROUP_LABELS: Record<string, { ar: string; en: string }> = {
+  form: t('نموذج طلب عرض السعر', 'Quote request form'),
+}
+
+/** One localized text field per built-in label; the default wording is shown as the field label. */
+const labelFields = (ar: Dict, en: Dict): Field[] =>
+  Object.keys(ar).map((key): Field => {
+    const a = ar[key]
+    const e = en[key]
+    if (typeof a === 'object') {
+      return { name: key, type: 'group', label: GROUP_LABELS[key] ?? key, fields: labelFields(a, e as Dict) }
+    }
+    return {
+      name: key,
+      type: 'text',
+      localized: true,
+      label: { ar: String(a).replace(/[\n*]/g, ' '), en: String(e).replace(/[\n*]/g, ' ') },
+    }
+  })
+
+export const UiLabels: GlobalConfig = {
+  slug: 'ui-labels',
+  label: t('نصوص الواجهة', 'Interface text'),
+  access: { read: anyone, update: authenticated },
+  admin: {
+    group: t('الإعدادات', 'Settings'),
+    description: t(
+      'كل النصوص الصغيرة في الموقع (الأزرار، النموذج، رسائل الخطأ…). اسم كل حقل هو النص الحالي — اكتب نصًا جديدًا لاستبداله، أو اتركه فارغًا لاستخدام الافتراضي. اختر اللغة من الأعلى لتعديل النسخة الإنجليزية.',
+      'Every small label on the site (buttons, form, error messages…). Each field is titled with the current wording — type new text to replace it, or leave it empty to keep the default. Switch the locale at the top to edit the English version.',
+    ),
+  },
+  hooks: { afterChange: [revalidateGlobal] },
+  fields: labelFields(dictionary.ar as unknown as Dict, dictionary.en as unknown as Dict),
 }

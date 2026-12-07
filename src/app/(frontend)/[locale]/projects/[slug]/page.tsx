@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getDictionary, isLocale } from '@/i18n/config'
+import { isLocale } from '@/i18n/config'
 import { PageHero, RenderBlocks } from '@/components/blocks'
 import { Icon } from '@/components/Icon'
 import { JsonLd } from '@/components/JsonLd'
 import { RichText } from '@/components/RichText'
 import { categoryLabel } from '@/components/cards'
 import { Media } from '@/components/ui'
-import { getAllSlugs, getServices, getSettings } from '@/lib/data'
+import { getAllSlugs, getServices, getSettings, getLabels } from '@/lib/data'
 import { mediaObj } from '@/lib/links'
 import { docPath } from '@/lib/paths'
 import { homeCrumb, loadDocOrRedirect, localizedPaths, resolveLocale, type SlugParams } from '@/lib/routing'
@@ -38,11 +38,11 @@ export async function generateMetadata({ params }: { params: SlugParams }): Prom
 export default async function ProjectPage({ params }: { params: SlugParams }) {
   const locale = await resolveLocale(params)
   const { slug } = await params
-  const d = getDictionary(locale)
+  const d = await getLabels(locale)
   const project = await loadDocOrRedirect<Project>('projects', locale, slug)
   const [settings, services] = await Promise.all([getSettings(locale), getServices(locale)])
   const url = docPath('projects', project.slug, locale)
-  const crumbs = [homeCrumb(locale), { label: d.projects, href: `/${locale}/projects` }, { label: project.title, href: url }]
+  const crumbs = [(await homeCrumb(locale)), { label: d.projects, href: `/${locale}/projects` }, { label: project.title, href: url }]
 
   const facts = [
     { icon: 'Layers', label: d.category, value: categoryLabel(project.category, locale) },

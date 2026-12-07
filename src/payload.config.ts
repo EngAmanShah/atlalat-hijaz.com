@@ -16,7 +16,7 @@ import { Projects } from './collections/Projects'
 import { Posts } from './collections/Posts'
 import { Testimonials } from './collections/Testimonials'
 import { Leads } from './collections/Leads'
-import { SiteSettings, Header, Footer } from './globals'
+import { SiteSettings, Header, Footer, UiLabels } from './globals'
 import { previewUrl } from './collections/preview'
 import type { RoutedCollection } from './lib/paths'
 
@@ -60,7 +60,7 @@ export default buildConfig({
   },
 
   collections: [Pages, Services, Projects, Posts, Testimonials, Media, Leads, Users],
-  globals: [SiteSettings, Header, Footer],
+  globals: [SiteSettings, Header, Footer, UiLabels],
 
   editor: lexicalEditor(),
 
@@ -75,11 +75,21 @@ export default buildConfig({
       collections: ['pages', 'services', 'projects', 'posts'],
       uploadsCollection: 'media',
       tabbedUI: true,
-      generateTitle: ({ doc, locale }) => {
+      // Uses "Title suffix" from Site settings → SEO, so the company name is managed in the dashboard.
+      generateTitle: async ({ doc, locale, req }) => {
         const title = (doc as { title?: string })?.title ?? ''
-        return locale === 'en'
-          ? `${title} | Atlalat Hijaz Contracting`
-          : `${title} | مؤسسة إطلالة الحجاز للمقاولات العامة`
+        const loc = locale === 'en' ? 'en' : 'ar'
+        let suffix = ''
+        try {
+          const s = (await req.payload.findGlobal({ slug: 'site-settings', locale: loc, depth: 0 })) as {
+            titleSuffix?: string | null
+            siteName?: string | null
+          }
+          suffix = s.titleSuffix?.trim() || (s.siteName ? `| ${s.siteName}` : '')
+        } catch {
+          // settings not readable — fall back to the bare title
+        }
+        return `${title} ${suffix}`.trim()
       },
       generateDescription: ({ doc }) => (doc as { excerpt?: string })?.excerpt ?? '',
       generateURL: ({ doc, collectionConfig, locale }) =>

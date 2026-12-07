@@ -30,7 +30,8 @@
   --font-display: var(--font-ar-display), var(--font-ar), 'Noto Kufi Arabic', sans-serif;
 
   --container: 1240px;
-  --gutter: clamp(20px, 4vw, 40px);
+  /* never closer to the edge than a phone's notch / rounded corners */
+  --gutter: max(clamp(20px, 4vw, 40px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --radius: 6px;
   --radius-lg: 14px;
   --shadow-sm: 0 2px 10px rgb(6 23 48 / 6%);
@@ -3043,6 +3044,15 @@ html[lang='en'] .prose {
   color: rgb(255 255 255 / 45%);
 }
 
+.siteFooter__credit a {
+  color: rgb(255 255 255 / 75%);
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.siteFooter__credit a:hover {
+  color: var(--accent-300);
+}
+
 /* ── Floating actions ──────────────────────────────────────────── */
 .floatingActions {
   position: fixed;
@@ -3374,6 +3384,263 @@ html[lang='en'] .prose {
   }
   .watermark {
     display: none;
+  }
+}
+
+/* ── Mobile refinements ────────────────────────────────────────── */
+html {
+  -webkit-tap-highlight-color: rgb(192 149 62 / 18%);
+}
+/* Long phone numbers, emails and URLs wrap instead of widening the page */
+.contactList b,
+.siteFooter__contact,
+.officialData dd,
+.prose,
+.pageHero__title,
+.postCard h3 {
+  overflow-wrap: anywhere;
+}
+/* Rich-text tables and embeds scroll inside the column */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose :is(th, td) {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+}
+.prose :is(iframe, video) {
+  max-width: 100%;
+}
+.topbar__links {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
+}
+.pageHero__meta {
+  flex-wrap: wrap;
+}
+.drawer__panel {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.floatingActions {
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.backToTop {
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Touch screens have no hover: show what would otherwise be hover-only */
+@media (hover: none) {
+  .projectCard__arrow {
+    transform: none;
+    opacity: 1;
+  }
+  .sectorCard p {
+    max-height: none;
+    opacity: 1;
+  }
+  .btn:hover,
+  .postCard:hover,
+  .heroSplit__highlight:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-block: 56px;
+  }
+  .lead {
+    font-size: 1.08rem;
+  }
+  .sectionHead {
+    margin-bottom: 32px;
+  }
+  .sectionHead--split {
+    gap: 16px;
+  }
+  .about__media {
+    padding-block-end: 24px;
+    padding-inline-end: 24px;
+  }
+  .about__frame {
+    inset-block: 24px 0;
+    inset-inline: 24px 0;
+  }
+  .about__badge {
+    bottom: 40px;
+    max-width: 220px;
+    padding: 14px 16px;
+    font-size: 0.92rem;
+  }
+  .about__hatch {
+    width: 100px;
+    height: 100px;
+  }
+  .projectCard {
+    min-height: 340px;
+  }
+  .projectCard__body {
+    padding: 22px;
+    padding-inline-end: 76px;
+  }
+  .projectCard__arrow {
+    inset-inline-end: 20px;
+    bottom: 22px;
+  }
+  .sectorCard {
+    min-height: 340px;
+  }
+  .sectorCard__body {
+    padding: 22px;
+  }
+  .serviceCard--media .serviceCard__body {
+    padding-top: 42px;
+  }
+  .stats__grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 28px;
+  }
+  .stats__grid > div {
+    padding: 6px 10px;
+  }
+  .stats__grid > div:nth-child(odd) {
+    border-inline-start: 0;
+  }
+  .stats dd {
+    font-size: clamp(2.1rem, 10vw, 2.8rem);
+  }
+  .stats dt {
+    font-size: 0.92rem;
+  }
+  .cta__actions {
+    width: 100%;
+  }
+  .cta__actions .btn,
+  .contactForm__foot .btn,
+  .sectionFoot .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .faqList summary {
+    padding: 18px 0;
+    font-size: 1rem;
+  }
+  .contactForm {
+    padding: 22px 18px;
+    gap: 14px;
+  }
+  /* 16px+ stops iOS Safari from zooming into a focused field */
+  .field :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .contact__map {
+    margin-top: 40px;
+  }
+  .contact__map iframe {
+    height: 280px;
+  }
+  .detail__aside {
+    gap: 14px;
+  }
+  .asideCard {
+    padding: 22px;
+  }
+  .factsBar__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .factsBar__inner > div {
+    padding: 16px 0;
+    padding-inline-start: 12px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+  .factsBar__inner > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .factsBar__inner > div:nth-child(odd) {
+    padding-inline-start: 0;
+  }
+  .article__cover {
+    margin-bottom: 28px;
+  }
+  .siteFooter__top {
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+  .siteFooter__bottom {
+    flex-direction: column;
+    /* clear the floating WhatsApp / call buttons */
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .floatingActions {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .backToTop {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .lightbox__btn {
+    width: 46px;
+    height: 46px;
+  }
+  .drawer__logo img {
+    width: 190px;
+  }
+  .drawer__nav a {
+    padding: 13px 0;
+  }
+}
+
+/* Small phones (iPhone SE, older Android) */
+@media (max-width: 420px) {
+  .siteHeader__inner {
+    gap: 12px;
+  }
+  .siteHeader__brand {
+    min-width: 0;
+  }
+  .siteHeader__brand img {
+    height: 38px;
+    max-width: 100%;
+  }
+  .menuToggle {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+  .hero__title {
+    font-size: 2.1rem;
+  }
+  .heroSplit__title {
+    font-size: 1.95rem;
+  }
+  .heroSplit__media {
+    margin-inline: 4px;
+  }
+  .heroSplit__arc {
+    inset-inline-end: -10px;
+    top: -10px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .checkList {
+    gap: 10px;
+  }
+  .drawer__contact {
+    grid-template-columns: 1fr;
+  }
+  .factsBar__inner {
+    grid-template-columns: 1fr;
+  }
+  .factsBar__inner > div {
+    padding-inline-start: 0;
+  }
+  .factsBar__inner > div:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
   }
 }
 

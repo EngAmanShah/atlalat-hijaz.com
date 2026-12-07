@@ -16,7 +16,8 @@ export const Leads: CollectionConfig = {
   defaultSort: '-createdAt',
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'phone', 'service', 'status', 'createdAt'],
+    // Name, phone and status first: on a phone only the first columns are visible without scrolling.
+    defaultColumns: ['name', 'phone', 'status', 'service', 'createdAt'],
     group: t('العملاء', 'CRM'),
     description: t(
       'كل طلب يُرسل من نموذج الموقع يظهر هنا. حدّث الحالة لمتابعة العملاء.',
@@ -25,10 +26,22 @@ export const Leads: CollectionConfig = {
   },
   fields: [
     {
+      // One-tap Call / WhatsApp / Email, so leads can be followed up straight from a phone.
+      name: 'contactActions',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/LeadActions' } },
+    },
+    {
       type: 'row',
       fields: [
         { name: 'name', type: 'text', required: true, label: t('الاسم', 'Name') },
-        { name: 'phone', type: 'text', required: true, label: t('الجوال', 'Phone') },
+        {
+          name: 'phone',
+          type: 'text',
+          required: true,
+          label: t('الجوال', 'Phone'),
+          admin: { components: { Cell: '/components/admin/PhoneCell' } },
+        },
       ],
     },
     {
