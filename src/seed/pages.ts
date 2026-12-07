@@ -273,7 +273,8 @@ export function buildSite({ img, R, gallery }: SiteBuilder) {
     layout: [
       {
         blockType: 'hero',
-        variant: 'split',
+        // Full-photo hero, as in the approved "Website preview v2"
+        variant: 'overlay',
         slides: [img('slide1'), img('slide2'), img('slide3')].filter(Boolean),
         eyebrow: L('مؤسسة مقاولات سعودية مسجلة', 'Registered Saudi contracting establishment'),
         heading: L('نبني بثقة\n*وننفّذ بإتقان*', 'We build with trust,\n*deliver with precision.*'),
@@ -281,9 +282,9 @@ export function buildSite({ img, R, gallery }: SiteBuilder) {
           'حلول مقاولات متكاملة للمشاريع السكنية والتجارية في جدة، بمنهج واضح يبدأ بفهم احتياجك وينتهي بتنفيذ يليق بتطلعاتك.',
           'Complete contracting solutions for residential and commercial projects in Jeddah — a clear process that starts with your needs and ends with work that meets your ambitions.',
         ),
-        image: img('hero'),
+        image: img('slide1') ?? img('hero'),
         primary: url('#contact', L('اطلب عرض سعر', 'Request a quote')),
-        secondary: url('/services', L('استكشف خدماتنا', 'Explore our services')),
+        secondary: url('tel:+966551184669', L('تحدث معنا مباشرة', 'Talk to us directly')),
         assurances: [
           { text: L('تواصل مباشر', 'Direct communication') },
           { text: L('نطاق عمل واضح', 'Clear scope of work') },
