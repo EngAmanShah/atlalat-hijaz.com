@@ -1,0 +1,50 @@
+# Production stack for itlalatalhijaz.com.
+# Everything here is prefixed "itlalat" so it never clashes with other projects on the server.
+# No host ports are published: the site is reached only through the existing Caddy container.
+name: itlalat
+
+services:
+  itlalat-app:
+    build: .
+    image: itlalat-app:latest
+    container_name: itlalat-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://itlalat:${DB_PASSWORD}@itlalat-db:5432/itlalat
+    depends_on:
+      itlalat-db:
+        condition: service_healthy
+    volumes:
+      - itlalat_media:/app/media
+    networks:
+      - internal
+      - caddy
+
+  itlalat-db:
+    image: postgres:16-alpine
+    container_name: itlalat-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: itlalat
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: itlalat
+    volumes:
+      - itlalat_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U itlalat -d itlalat']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+networks:
+  internal: {}
+  caddy:
+    external: true
+    name: ${CADDY_NETWORK}
+
+volumes:
+  itlalat_media:
+  itlalat_pgdata:

@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
-# Update itlalatalhijaz.com on the VPS:  bash /var/www/itlalatalhijaz/deploy.sh
+# Update itlalatalhijaz.com on the VPS:  bash /opt/itlalatalhijaz/deploy.sh
+# Only touches the "itlalat" containers — other projects on the server are not affected.
 set -e
-cd /var/www/itlalatalhijaz
+cd /opt/itlalatalhijaz
 
 git pull origin main
-npm ci
-npm run migrate          # apply new database migrations (safe if none)
-npm run build
-pm2 restart itlalatalhijaz
-pm2 save
+docker compose -f docker-compose.prod.yml up -d --build
 
-echo "Deployed: https://itlalatalhijaz.com"
+echo "Rebuilding... follow progress with:  docker logs -f itlalat-app"
