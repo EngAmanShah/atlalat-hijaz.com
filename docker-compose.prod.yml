@@ -11,6 +11,7 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
+      NODE_ENV: production
       DATABASE_URL: postgres://itlalat:${DB_PASSWORD}@itlalat-db:5432/itlalat
     depends_on:
       itlalat-db:
