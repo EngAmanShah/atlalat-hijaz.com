@@ -140,9 +140,6 @@
 | **إعدادات الموقع / Site settings** | Name, logos, phone/WhatsApp/email, address, service area, hours, map, official numbers (CR / VAT), socials, default SEO, Search Console / Bing verification, GA4 / GTM, **brand colours**, floating buttons. |
 | **القائمة العلوية / Header** · **التذييل / Footer** | Top bar, menu links, highlighted button · about text, link columns, official data, copyright. |
 
-**Editing English:** switch the locale selector at the top of any document from العربية to English. Untranslated fields fall back to Arabic.
-**Headings:** a new line creates a line break, and `*asterisks*` colour words gold.
-
 ---
 
 ## 🏗️ Architecture
@@ -209,19 +206,6 @@ src/
 - **JSON-LD:** `GeneralContractor` (with CR/VAT, address, geo, socials), `WebSite`, `BreadcrumbList`, `Service`, `FAQPage`, `BlogPosting`
 - `sitemap.xml` with language alternates, `robots.txt`, web manifest, Open Graph and Twitter cards
 
-<details>
-<summary><b>✅ Post-launch SEO checklist</b></summary>
-<br/>
-
-1. Set `NEXT_PUBLIC_SERVER_URL` to the real domain **before** building.
-2. Create a **Google Business Profile**, then add its link and latitude/longitude in *Site settings → Contact*.
-3. Verify in **Google Search Console** and **Bing Webmaster Tools**, then submit `/sitemap.xml`.
-4. Replace remaining stock photos with real project photos and descriptive Arabic alt text.
-5. Add real **projects**, **testimonials** and a **Stats** section.
-6. Publish an Arabic article every 2–4 weeks that answers real customer questions.
-
-</details>
-
 ---
 
 ## ⚡ Quick start
@@ -232,7 +216,7 @@ Requirements: **Node.js 20.9+** and **PostgreSQL** (Docker is the easiest way to
 npm install
 cp .env.example .env          # set PAYLOAD_SECRET (openssl rand -hex 32)
 docker compose up -d          # local PostgreSQL
-npm run seed                  # bilingual starter content + admin user
+npm run seed                  # bilingual starter content
 npm run dev
 ```
 
@@ -242,14 +226,13 @@ npm run dev
 | http://localhost:3000/en | English site |
 | http://localhost:3000/admin | Dashboard |
 
+> The admin account is created on the first visit to `/admin`. No credentials are stored in the repo.
+
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `PAYLOAD_SECRET` | Long random string |
 | `NEXT_PUBLIC_SERVER_URL` | Public URL, used for canonicals, hreflang, sitemap and Open Graph |
-| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Optional: admin user created by `npm run seed` |
-
-Other scripts: `npm run generate:types`, `npm run typecheck`, `npm run images:download` (stock photos for missing services), `SEED_FORCE=1 npm run seed` (wipe content and re-seed).
 
 ---
 
@@ -265,8 +248,6 @@ docker logs -f itlalat-app
 Uploaded media lives in the `itlalat_media` volume, so back it up together with `itlalat_pgdata`.
 
 **Migrations.** Run `npm run migrate:create` after schema changes and `npm run migrate` on deploy.
-
-**Serverless alternative.** Use a managed Postgres (Neon, Supabase) and an S3 / Vercel Blob storage adapter for media.
 
 ---
 
@@ -284,8 +265,6 @@ Uploaded media lives in the `itlalat_media` volume, so back it up together with 
     </td>
   </tr>
 </table>
-
-> 💼 Need a bilingual website with a CMS, local SEO and a lead pipeline for your business? [Let's talk](https://www.linkedin.com/in/engr-amanshah/).
 
 ---
 
