@@ -1,150 +1,295 @@
-# موقع مؤسسة إطلالة الحجاز للمقاولات العامة — Atlalat Hijaz Contracting
+<div align="center">
 
-موقع ثنائي اللغة (عربي / إنجليزي) مبني على **Next.js 16 + Payload CMS 3** — كل محتوى الموقع يُدار من لوحة التحكم.
-Bilingual (Arabic-first, RTL / English, LTR) website on **Next.js 16 + Payload CMS 3**. Every piece of content is editable from the admin dashboard.
+<a href="https://itlalatalhijaz.com">
+  <img src="screenshots/banner.webp" alt="Atlalat Hijaz Contracting: bilingual website and Payload CMS" width="100%" />
+</a>
+
+<h1>مؤسسة إطلالة الحجاز للمقاولات العامة<br/>Atlalat Hijaz Contracting</h1>
+
+<p><b>Bilingual (Arabic-first RTL / English) website for a Saudi general contractor in Jeddah.<br/>Built on Next.js 16 and Payload CMS 3, with every piece of content editable from the dashboard.</b></p>
+
+<p>
+  <a href="https://itlalatalhijaz.com"><img src="https://img.shields.io/badge/Live%20Site-itlalatalhijaz.com-C0953E?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+  <img src="https://img.shields.io/badge/Status-In%20Production-22C55E?style=for-the-badge" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Payload%20CMS-3-0b2b55?style=flat-square&logo=payloadcms&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/i18n-AR%20(RTL)%20%2F%20EN-C0953E?style=flat-square" />
+  <img src="https://img.shields.io/badge/SEO-JSON--LD%20%C2%B7%20hreflang%20%C2%B7%20Sitemap-4285F4?style=flat-square&logo=google&logoColor=white" />
+</p>
+
+<p>
+  <a href="#-screenshots">Screenshots</a> ·
+  <a href="#-features">Features</a> ·
+  <a href="#️-what-the-dashboard-controls">Dashboard</a> ·
+  <a href="#-seo">SEO</a> ·
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-deployment">Deployment</a> ·
+  <a href="#-author">Author</a>
+</p>
+
+</div>
 
 ---
 
-## 🎨 الهوية — Brand
+## 📸 Screenshots
 
-- Logo files: `public/brand/` (`logo.png` header lockup, `logo-white.png` for dark backgrounds, `logo-full*.png` stacked version, `mark*.png` emblem only, `favicon.png`, `og-default.jpg` share image).
-- Colours: navy `#0b2b55` / deep navy `#061730` / gold `#c0953e` — editable in *Site settings → Appearance*.
-- You can also upload different logos any time in *Site settings → General*.
+### Home: Arabic & English
 
-## ⚡ التشغيل السريع — Quick start
+| العربية (RTL, default) | English (LTR) |
+| :---: | :---: |
+| <img src="screenshots/desktop-home-ar.webp" alt="Home – Arabic" /> | <img src="screenshots/desktop-home-en.webp" alt="Home – English" /> |
+| <img src="screenshots/desktop-services-ar.webp" alt="Services – Arabic" /> | <img src="screenshots/desktop-services-en.webp" alt="Services – English" /> |
 
-Requirements: **Node.js 20.9+** and **PostgreSQL** (Docker is the easiest way).
+### Home page sections
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/desktop-about-section.webp" alt="About section" /></td>
+    <td width="50%"><img src="screenshots/desktop-why-us.webp" alt="Why us section" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>About</b>: “Your trusted partner from idea to delivery”</td>
+    <td align="center"><b>Why us</b>: Precision · Safety · Commitment · Quality</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/desktop-sectors.webp" alt="Sectors" /></td>
+    <td width="50%"><img src="screenshots/desktop-gallery.webp" alt="Work-site gallery" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Sectors</b>: residential, commercial, demolition & site prep</td>
+    <td align="center"><b>“From our work sites” gallery</b>: real project photos with a full-screen viewer</td>
+  </tr>
+</table>
+
+### Inner pages
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/desktop-service-detail.webp" alt="Service detail" /></td>
+    <td width="50%"><img src="screenshots/desktop-service-body.webp" alt="Service detail body" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Service page</b>: Arabic slug, breadcrumbs, quote and WhatsApp CTAs</td>
+    <td align="center"><b>Service details</b>: scope checklist, process and a sticky “Need this service?” card</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/desktop-projects.webp" alt="Projects" /></td>
+    <td width="50%"><img src="screenshots/desktop-blog.webp" alt="Blog article" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Projects</b>: portfolio and work photos</td>
+    <td align="center"><b>Blog</b>: bilingual SEO guides with reading time</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/desktop-about.webp" alt="About page" /></td>
+    <td width="50%"><img src="screenshots/desktop-contact.webp" alt="Contact / quote form" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>About page</b></td>
+    <td align="center"><b>Quote request form</b>: goes straight to the Leads CRM</td>
+  </tr>
+</table>
+
+### Mobile
+
+<p align="center">
+  <img src="screenshots/mobile-showcase.webp" alt="Mobile – menu, Arabic home, English home" width="100%" />
+  <br/><sub>Full-screen numbered menu · Arabic RTL home · English home, with floating WhatsApp and call buttons on every page</sub>
+</p>
+
+### Dashboard
+
+<p align="center">
+  <img src="screenshots/desktop-admin.webp" alt="Branded Payload admin" width="70%" />
+  <br/><sub>Branded Payload admin at <code>/admin</code> (Arabic and English interface)</sub>
+</p>
+
+---
+
+## ✨ Features
+
+- **Arabic-first, fully bilingual.** Arabic (RTL) is the default locale and English (LTR) is a full second language. Language switching remembers the visitor's choice (`/` → `/ar`) and always lands on the translated page.
+- **Everything editable.** Pages are built from drag-and-drop sections, and services, projects, blog posts, testimonials, header, footer, contact details and even **brand colours** are managed in Payload CMS.
+- **Lead CRM.** Every quote request is saved to the dashboard with a status pipeline (new → contacted → visited → quoted → won) and one-tap **Call / WhatsApp / Email** actions, designed for following up from a phone.
+- **Arabic SEO built in.** Arabic slugs, `hreflang`, canonical URLs, per-page meta with live Google preview, and a full JSON-LD graph (`GeneralContractor`, `Service`, `FAQPage`, `BlogPosting`…).
+- **Real work photos.** Edited site photos are seeded into the media library with Arabic and English captions. Uploads are auto-converted to WebP with focal points.
+- **Fast.** Statically generated pages with instant cache purge on save, `next/font` (IBM Plex Sans Arabic, Noto Kufi Arabic, Manrope), AVIF/WebP images, and no icon fonts or jQuery.
+- **Secure by default.** The public form writes only through a server action, while the Leads API is closed to the public (`create: nobody`, read/update/delete for signed-in users only).
+- **Production Docker stack.** App and Postgres containers behind an existing Caddy reverse proxy, deployed with a one-line `deploy.sh`.
+
+---
+
+## 🎛️ What the dashboard controls
+
+| Dashboard section | What it controls |
+| --- | --- |
+| **الصفحات / Pages** | Any page is built from sections: Hero, Official data bar, Marquee, About, Services grid, Why us, Sectors, Projects, Process, Stats, Testimonials, CTA, FAQ, Contact form, Rich text, Latest articles, Page header. |
+| **الخدمات / Services** | Each service gets its own SEO page (`/ar/services/...`) with icon, image, details, checklist, FAQs (→ Google FAQ rich results) and meta tags. |
+| **المشاريع / Projects** | Portfolio with cover, gallery, category, location, year, client and area. Hidden until the first project is published. |
+| **المدونة / Blog** | SEO articles (3 bilingual guides included). |
+| **آراء العملاء / Testimonials** | Shown automatically once real ones are added. |
+| **طلبات العملاء / Leads** | Quote requests with status tracking and Call / WhatsApp / Email actions. |
+| **مكتبة الوسائط / Media** | Auto WebP conversion, focal point, alt text in both languages. |
+| **إعدادات الموقع / Site settings** | Name, logos, phone/WhatsApp/email, address, service area, hours, map, official numbers (CR / VAT), socials, default SEO, Search Console / Bing verification, GA4 / GTM, **brand colours**, floating buttons. |
+| **القائمة العلوية / Header** · **التذييل / Footer** | Top bar, menu links, highlighted button · about text, link columns, official data, copyright. |
+
+**Editing English:** switch the locale selector at the top of any document from العربية to English. Untranslated fields fall back to Arabic.
+**Headings:** a new line creates a line break, and `*asterisks*` colour words gold.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    V([👤 Visitor]) -->|/ar · /en| PX[proxy.ts<br/>locale routing]
+    PX --> FE["Next.js 16 frontend<br/>app/(frontend)/[locale]"]
+    FE -->|Local API| P[(Payload CMS 3)]
+    FE --> SEO[JSON-LD · hreflang<br/>sitemap.xml · robots.txt]
+    V -->|Quote form| SA[Server action] --> L[(Leads)]
+
+    A([🧑‍💼 Owner]) -->|/admin| P
+    P --> DB[(PostgreSQL 16)]
+    P --> M[Media<br/>WebP · focal point]
+    P -->|afterChange hooks| RV[On-demand revalidation]
+    RV --> FE
+    L --> DB
+
+    style FE fill:#0b2b55,stroke:#C0953E,color:#fff
+    style P fill:#C0953E,stroke:#fff,color:#fff
+    style DB fill:#061730,stroke:#C0953E,color:#fff
+    style SEO fill:#1E3A8A,stroke:#fff,color:#fff
+```
+
+### Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19 |
+| CMS | Payload CMS 3 (Lexical editor, SEO plugin, AR/EN admin translations) |
+| Database | PostgreSQL 16 (`@payloadcms/db-postgres`) |
+| Language | TypeScript 5 |
+| Images | sharp: WebP/AVIF, focal point |
+| Icons | lucide-react |
+| Hosting | Docker Compose on a VPS behind Caddy (HTTPS) |
+
+### Project structure
+
+```text
+src/
+  app/(frontend)/[locale]/     Public site: home, [slug] pages, services, projects, blog
+  app/(payload)/               Payload admin + REST/GraphQL API
+  app/sitemap.ts, robots.ts    SEO routes
+  proxy.ts                     Language routing (/ → /ar, remembers visitor choice)
+  payload.config.ts            CMS config: AR/EN localization, Postgres, SEO plugin
+  collections/                 Pages, Services, Projects, Posts, Testimonials, Leads, Media, Users
+  globals/                     Site settings, Header, Footer, UI labels
+  blocks/config.ts             Page-builder section definitions
+  components/blocks/           Section renderers
+  components/admin/            Branded logo, welcome panel, lead Call/WhatsApp actions
+  lib/seo.ts                   Metadata + JSON-LD builders
+  i18n/config.ts               Locales + small UI strings
+  seed/                        Bilingual starter content + real work photos
+```
+
+---
+
+## 🔎 SEO
+
+- Separate, indexable URLs per language: `/ar/...` and `/en/...`, with **Arabic slugs** (e.g. `/ar/services/مقاولات-البناء-والتشييد`)
+- `hreflang` (`ar-SA`, `en`, `x-default` → Arabic), canonical URLs and translated-slug redirects
+- Per-page meta title, description and share image, with a live Google preview in the dashboard
+- **JSON-LD:** `GeneralContractor` (with CR/VAT, address, geo, socials), `WebSite`, `BreadcrumbList`, `Service`, `FAQPage`, `BlogPosting`
+- `sitemap.xml` with language alternates, `robots.txt`, web manifest, Open Graph and Twitter cards
+
+<details>
+<summary><b>✅ Post-launch SEO checklist</b></summary>
+<br/>
+
+1. Set `NEXT_PUBLIC_SERVER_URL` to the real domain **before** building.
+2. Create a **Google Business Profile**, then add its link and latitude/longitude in *Site settings → Contact*.
+3. Verify in **Google Search Console** and **Bing Webmaster Tools**, then submit `/sitemap.xml`.
+4. Replace remaining stock photos with real project photos and descriptive Arabic alt text.
+5. Add real **projects**, **testimonials** and a **Stats** section.
+6. Publish an Arabic article every 2–4 weeks that answers real customer questions.
+
+</details>
+
+---
+
+## ⚡ Quick start
+
+Requirements: **Node.js 20.9+** and **PostgreSQL** (Docker is the easiest way to run it).
 
 ```bash
-# 1) Install
 npm install
-
-# 2) Environment
-cp .env.example .env          # then edit PAYLOAD_SECRET (openssl rand -hex 32)
-
-# 3) Database (local)
-docker compose up -d
-
-# 4) Fill the site with the bilingual starter content + create your admin user
-npm run seed
-
-# 5) Run
+cp .env.example .env          # set PAYLOAD_SECRET (openssl rand -hex 32)
+docker compose up -d          # local PostgreSQL
+npm run seed                  # bilingual starter content + admin user
 npm run dev
 ```
 
 | URL | What |
 | --- | --- |
-| http://localhost:3000/ar | الموقع بالعربية (Arabic — default) |
+| http://localhost:3000/ar | Arabic site (default) |
 | http://localhost:3000/en | English site |
-| http://localhost:3000/admin | لوحة التحكم (Dashboard) |
+| http://localhost:3000/admin | Dashboard |
 
-> If you skip `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, Payload asks you to create the first admin user when you open `/admin`.
-
----
-
-## 🎛️ ماذا يمكنك التحكم به من لوحة التحكم؟ — What the dashboard controls
-
-| Dashboard section | What it controls |
+| Variable | Purpose |
 | --- | --- |
-| **الصفحات / Pages** | Any page is built from drag-and-drop sections: Hero, Official data bar, Marquee, About, Services grid, Why us, Sectors, Projects, Process, Stats, Testimonials, CTA, FAQ, Contact form, Rich text, Latest articles, Page header. |
-| **الخدمات / Services** | Each service gets its own SEO page (`/ar/services/...`) with an icon, image, details, checklist, FAQs (→ Google FAQ rich results) and meta tags. |
-| **المشاريع / Projects** | Portfolio with cover, gallery, category, location, year, client and area. The section stays hidden until you publish your first project. |
-| **المدونة / Blog** | Articles for SEO (3 bilingual guides included). |
-| **آراء العملاء / Testimonials** | Shown automatically once you add real ones. |
-| **طلبات العملاء / Leads** | Every website quote request lands here with status tracking (new → contacted → visited → quoted → won). The visitor can also continue on WhatsApp. |
-| **مكتبة الوسائط / Media** | Uploads are auto-converted to WebP, with a focal point and alt text in both languages. |
-| **إعدادات الموقع / Site settings** | Name, logos, phone/WhatsApp/email, address, service area, hours, map, official numbers (CR / VAT / membership), social accounts, default SEO, Google Search Console / Bing verification, GA4 / GTM, **brand colours**, floating buttons, which page is Home / Services / Projects / Blog. |
-| **القائمة العلوية / Header** | Top bar text, menu links, highlighted button. |
-| **التذييل / Footer** | About text, link columns, official data, copyright. |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `PAYLOAD_SECRET` | Long random string |
+| `NEXT_PUBLIC_SERVER_URL` | Public URL, used for canonicals, hreflang, sitemap and Open Graph |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Optional: admin user created by `npm run seed` |
 
-**Editing English:** open any document and switch the locale selector (top of the edit screen) from العربية to English. Untranslated fields fall back to Arabic.
-
-**Headings:** a new line in a heading creates a line break; wrap words in `*asterisks*` to colour them gold.
-
-**Links:** in any link field choose “Site content” to link to a page/service/article (the right language is used automatically), or “Custom URL” for `/services`, `#contact`, `tel:…`, `https://wa.me/…`.
+Other scripts: `npm run generate:types`, `npm run typecheck`, `npm run images:download` (stock photos for missing services), `SEED_FORCE=1 npm run seed` (wipe content and re-seed).
 
 ---
 
-## 🖼️ الصور — Images
+## 🚀 Deployment
 
-**Your real work photos are already included** (edited: cropped, colour-corrected, watermark/borders removed):
-
-- `src/seed/images/*.jpg` hold the main photos: hero, about, “why us”, the sector cards, and the construction / demolition / project-management services.
-- `src/seed/images/gallery/01–16.jpg` feed the new **“من مواقع العمل” gallery** on the Home and Projects pages, which opens photos in a full-screen viewer.
-
-`npm run seed` loads all of them into the dashboard (*Media*) with Arabic + English captions.
-
-- **Change any image any time from the dashboard:** *Services → service → Service photo*, *Pages → page → section → Image*, *Pages → Home → “Work photo gallery” section → Photos* (drag to reorder, add or remove).
-- **Missing real photos:** finishing (التشطيبات), renovation (الترميم), maintenance (الصيانة). Until you add them, `npm run images:download` fetches free stock photos for these. Your own files with the same names always win.
-
-| File | Used for |
-| --- | --- |
-| hero | Home hero background |
-| about | About section, “Choose a contractor” article |
-| whyUs | “Why us” dark section |
-| residential / commercial / interior | Sector cards, page headers |
-| construction, excavation, finishing, renovation, planning, maintenance | The 6 service photos |
-
----
-
-## 🔎 السيو — SEO (Arabic-first)
-
-Built in:
-
-- Separate, indexable URLs per language: `/ar/...` and `/en/...`, with **Arabic slugs** in Arabic URLs (e.g. `/ar/services/مقاولات-البناء-والتشييد`).
-- `hreflang` (`ar-SA`, `en`, `x-default` → Arabic), canonical URLs, and translated-slug redirects (switching language always lands on the right translation).
-- Per-page meta title / description / share image (SEO tab on every page, service, project and article), with a live Google preview in the dashboard.
-- **Structured data (JSON-LD):** `GeneralContractor` (local business, with CR/VAT, address, geo, socials), `WebSite`, `BreadcrumbList`, `Service`, `FAQPage`, `BlogPosting`.
-- `sitemap.xml` with language alternates, `robots.txt`, web manifest, Open Graph and Twitter cards.
-- Performance: static pages with instant cache purge on save, `next/font` (IBM Plex Sans Arabic, Noto Kufi Arabic, Manrope), AVIF/WebP images, no icon fonts or jQuery.
-
-### ✅ قائمة مهام السيو بعد الإطلاق — Post-launch SEO checklist
-
-1. Set `NEXT_PUBLIC_SERVER_URL` to the real domain (e.g. `https://kme.sa`) **before** building.
-2. Create a **Google Business Profile** for the establishment, then paste its link into *Site settings → Contact → Google Maps URL* and fill in the latitude/longitude. This is the single biggest win for “مقاول في جدة” searches.
-3. Verify the site in **Google Search Console** (paste the code in *Site settings → SEO*) and submit `https://YOUR-DOMAIN/sitemap.xml`. Do the same in Bing Webmaster Tools.
-4. Replace the stock photos with **real project photos**, with descriptive Arabic alt text.
-5. Add real **projects** and **testimonials**, and real numbers in a **Stats** section (years, completed projects…).
-6. Publish an Arabic article every 2–4 weeks that answers real customer questions (costs, timelines, materials, permits).
-
-> **City:** the starter content targets **Jeddah**, because commercial registration numbers starting with `4030` are issued in Jeddah. If the establishment is based elsewhere, change the city/region in *Site settings* and adjust the copy on the services and FAQ pages.
-
----
-
-## 🚀 النشر — Deployment
-
-**Option A: VPS / any Node host (recommended for KSA)**
+**Production (VPS + Docker).** `docker-compose.prod.yml` runs `itlalat-app` and `itlalat-db` (Postgres 16) on an internal network and joins an existing **Caddy** network for HTTPS. No host ports are published, and everything is prefixed `itlalat` so it never clashes with other projects on the server.
 
 ```bash
-npm ci
-npm run build      # needs DATABASE_URL reachable (pages are pre-rendered)
-npm start          # port 3000 — put Nginx/Caddy + HTTPS in front
+bash /opt/itlalatalhijaz/deploy.sh   # git pull + docker compose up -d --build
+docker logs -f itlalat-app
 ```
 
-Uploaded media is stored in `./media`, so keep that folder on a persistent disk and back it up.
+Uploaded media lives in the `itlalat_media` volume, so back it up together with `itlalat_pgdata`.
 
-**Option B: Vercel / serverless.** Use a managed Postgres (Neon, Supabase…) and a cloud storage adapter for media (`@payloadcms/storage-s3` or `@payloadcms/storage-vercel-blob`), because serverless disks are not persistent.
+**Migrations.** Run `npm run migrate:create` after schema changes and `npm run migrate` on deploy.
 
-**Database migrations (production).** In development Payload syncs the schema automatically. For production, run `npm run migrate:create` after schema changes and `npm run migrate` on deploy.
+**Serverless alternative.** Use a managed Postgres (Neon, Supabase) and an S3 / Vercel Blob storage adapter for media.
 
 ---
 
-## 🧱 Project structure
+## 👨‍💻 Author
 
-```
-src/
-  app/(frontend)/[locale]/     Public site: home, [slug] pages, services, projects, blog
-  app/(payload)/               Payload admin + REST/GraphQL API (generated boilerplate)
-  app/sitemap.ts, robots.ts    SEO routes
-  proxy.ts                     Language routing (/ → /ar, remembers visitor choice)
-  payload.config.ts            CMS config: AR/EN localization, Postgres, SEO plugin
-  collections/                 Pages, Services, Projects, Posts, Testimonials, Leads, Media, Users
-  globals/                     Site settings, Header, Footer
-  blocks/config.ts             Page-builder section definitions
-  components/blocks/           Section renderers
-  lib/seo.ts                   Metadata + JSON-LD builders
-  i18n/config.ts               Locales + small UI strings (buttons, form labels)
-  seed/                        Bilingual starter content
-```
+<table>
+  <tr>
+    <td>
+      <b>Engr. Aman Shah</b>: Full-Stack Developer &amp; Application Security Engineer<br/>
+      Next.js · Laravel · Payload CMS · Odoo: secure, SEO-ready platforms for Saudi and GCC businesses<br/><br/>
+      <a href="https://aman-portfolio-drab.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0EA5E9?style=flat-square&logo=vercel&logoColor=white" /></a>
+      <a href="https://www.linkedin.com/in/engr-amanshah/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" /></a>
+      <a href="https://github.com/EngAmanShah"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" /></a>
+      <a href="https://www.brandraize.com"><img src="https://img.shields.io/badge/BrandRaize-111827?style=flat-square&logo=googlechrome&logoColor=white" /></a>
+    </td>
+  </tr>
+</table>
 
-Useful scripts: `npm run generate:types` (full TS types into `src/payload-types.ts`), `npm run typecheck`, `SEED_FORCE=1 npm run seed` (wipe content and re-seed).
+> 💼 Need a bilingual website with a CMS, local SEO and a lead pipeline for your business? [Let's talk](https://www.linkedin.com/in/engr-amanshah/).
+
+---
+
+<div align="center">
+<sub>Built for <b>Atlalat Hijaz General Contracting Est.</b> · Jeddah, Saudi Arabia 🇸🇦<br/>
+Content, brand and imagery © Atlalat Hijaz Contracting. Source code shared for portfolio purposes.</sub>
+</div>
