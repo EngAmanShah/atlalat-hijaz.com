@@ -23,6 +23,11 @@ export function absoluteUrl(path: string) {
   return `${serverUrl()}${encodeURI(decodeSafe(path))}`
 }
 
+/** Percent-encoded path for HTTP headers (redirects): raw Arabic slugs are invalid in a Location header. */
+export function encodedPath(path: string) {
+  return encodeURI(decodeSafe(path))
+}
+
 export function decodeSafe(value: string) {
   try {
     return decodeURIComponent(value)

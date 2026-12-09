@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/config'
 import { findSlugInOtherLocales, getAllSlugs, getDocBySlug, getSettings, getSlugsById, getLabels } from '@/lib/data'
-import { decodeSafe, docPath } from '@/lib/paths'
+import { decodeSafe, docPath, encodedPath } from '@/lib/paths'
 import { CmsPageView, homeCrumb, resolveLocale, specialPageIds, type SlugParams } from '@/lib/routing'
 import { buildMetadata } from '@/lib/seo'
 import type { Page } from '@/lib/types'
@@ -51,7 +51,7 @@ export default async function CmsPage({ params }: { params: SlugParams }) {
     const other = await findSlugInOtherLocales('pages', slug, locale)
     if (other) {
       const slugs = await getSlugsById('pages', other.id)
-      if (slugs[locale]) permanentRedirect(docPath('pages', slugs[locale], locale))
+      if (slugs[locale]) permanentRedirect(encodedPath(docPath('pages', slugs[locale], locale)))
     }
     notFound()
   }

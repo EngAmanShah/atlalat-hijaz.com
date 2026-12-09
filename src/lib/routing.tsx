@@ -4,7 +4,7 @@ import { RenderBlocks, type BlockCtx } from '../components/blocks'
 import type { Crumb } from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
 import { findSlugInOtherLocales, getBlockData, getDocById, getDocBySlug, getLabels, getSettings, getSlugsById } from './data'
-import { decodeSafe, docPath, type RoutedCollection } from './paths'
+import { decodeSafe, docPath, encodedPath, type RoutedCollection } from './paths'
 import { breadcrumbSchema, faqItemsFromBlocks, faqSchema } from './seo'
 import type { Block, ID, Page } from './types'
 import { specialPageIds, type SpecialPage } from './special'
@@ -69,7 +69,7 @@ export async function loadDocOrRedirect<T extends { id: ID }>(collection: Routed
   if (other) {
     const slugs = await getSlugsById(collection, other.id)
     const own = slugs[locale]
-    if (own && own !== slug) permanentRedirect(docPath(collection, own, locale))
+    if (own && own !== slug) permanentRedirect(encodedPath(docPath(collection, own, locale)))
     const fallback = await getDocById<T>(collection, other.id, locale)
     if (fallback) return fallback
   }
