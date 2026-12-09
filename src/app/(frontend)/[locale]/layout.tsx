@@ -55,7 +55,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: s.defaultTitle || s.siteName || '', template: `%s ${s.titleSuffix ?? ''}`.trim() },
     description: s.defaultDescription ?? undefined,
     icons: {
-      icon: [{ url: '/brand/favicon.png', type: 'image/png' }],
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/brand/favicon.png', type: 'image/png', sizes: '128x128' },
+        { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      ],
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
     },
     manifest: '/manifest.webmanifest',
